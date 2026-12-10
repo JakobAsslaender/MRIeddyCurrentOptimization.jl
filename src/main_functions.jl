@@ -206,7 +206,7 @@ end
 
 
 """
-    SimulatedAnneling!(k, order[;N_iter=1_000_000_000, p=3, w_even=1, rng = MersenneTwister(12345), verbose = false])
+    SimulatedAnnealing!(k, order[;N_iter=1_000_000_000, p=3, w_even=1, rng = MersenneTwister(12345), verbose = false])
 
 Performs the simulated annealing algorithm and writes the result in-place in `order`. For convenience, `order` is also returned.
 
@@ -264,7 +264,7 @@ julia> order = reshape(Int32.(1:(Nc*Nt)), Nt, Nc)
   9  19  29  39  49
  10  20  30  40  50
 
-julia> SimulatedAnneling!(k, order; N_iter=10)
+julia> SimulatedAnnealing!(k, order; N_iter=10)
 10×5 Matrix{Int32}:
   1  11  21  31  41
   2  12  22  32  42
@@ -280,7 +280,7 @@ julia> SimulatedAnneling!(k, order; N_iter=10)
 
 ```
 """
-function SimulatedAnneling!(k, order; N_iter=1_000_000_000, p=3, w_even=1, rng = MersenneTwister(12345), verbose = false)
+function SimulatedAnnealing!(k, order; N_iter=1_000_000_000, p=3, w_even=1, rng = MersenneTwister(12345), verbose = false)
     Nt, Nc = size(order)
     for ii = 1:N_iter
         t = Int32.(ceil.(rand(rng) * Nt))

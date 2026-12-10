@@ -2,7 +2,7 @@ module MRIeddyCurrentOptimization
 
 using Random
 
-export SimulatedAnneling!
+export SimulatedAnnealing!
 export cost
 export delta_cost
 
