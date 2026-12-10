@@ -28,7 +28,7 @@ k = permutedims(k, (1, 3, 2))
 k = reshape(k, 3, Nc * Nt);
 
 # set number of iterations
-N = 10_000_000_000
+N = 10_000_000
 
 # initialize with linear order
 order = Int32.(1:(Nc * Nt))
