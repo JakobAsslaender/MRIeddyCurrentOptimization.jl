@@ -1,4 +1,4 @@
-version = "0.3.0"
+version = "0.3.1-DEV"
 name = "MRIeddyCurrentOptimization"
 authors = ["Jakob Asslaender <jakob.asslaender@nyumc.org> and Sebastian Flassbeck <sebastian.flassbeck@nyumc.org>"]
 uuid = "946b6108-32ee-4d26-96fa-04da7940ef18"
