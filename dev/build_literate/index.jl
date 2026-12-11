@@ -32,11 +32,11 @@ cost(k,order)
 
 Δk = k[:,order[1:end - 1]] - k[:,order[2:end]]
 Δk = vec(reduce(+, Δk.^2, dims=1))
-p = histogram(Δk, bins=(0:0.01:1.5), xlabel="Euclidean distance", ylabel="Number of occurrencess", label = "default ordering")
+p = histogram(Δk, bins=(0:0.01:1.5), xlabel="Euclidean distance", ylabel="Number of occurrences", label = "default ordering")
 
 N = 1_000_000_000;
 
-SimulatedAnneling!(k, order, N_iter=N)
+SimulatedAnnealing!(k, order, N_iter=N)
 
 cost(k,order)
 
@@ -45,6 +45,6 @@ cost(k,order)
 histogram!(p, Δk, bins=(0:0.01:1.5), label = "Uniform weighting")
 
 N = 1_000
-@benchmark SimulatedAnneling!($k, $order, N_iter=$N, rng = $(MersenneTwister(12345)))
+@benchmark SimulatedAnnealing!($k, $order, N_iter=$N, rng = $(MersenneTwister(12345)))
 
 # This file was generated using Literate.jl, https://github.com/fredrikekre/Literate.jl
