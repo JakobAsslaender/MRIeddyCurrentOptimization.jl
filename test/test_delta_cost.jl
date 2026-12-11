@@ -3,7 +3,7 @@ using LinearAlgebra
 using BenchmarkTools
 using Test
 
-# Define number of flip angles and cycles
+# define number of flip angles and cycles
 Nt = 571
 Nc = 872;
 
@@ -14,7 +14,7 @@ s, v = eigen([0 1 0; 0 0 1; 1 0 1])
 # second one
 ϕ₂ = real(v[2,end] / v[end,end])
 
-# set up 3D radial koosh ball trajectory
+# set up 3D radial koosh-ball trajectory
 θ = acos.(((0:(Nc * Nt - 1)) * ϕ₁) .% 1)
 φ = Float64.(0:(Nc * Nt - 1)) * 2 * pi * ϕ₂
 
@@ -27,14 +27,14 @@ k = reshape(k, 3, Nc, Nt)
 k = permutedims(k, (1, 3, 2))
 k = reshape(k, 3, Nc * Nt);
 
-# Set number of iterations
+# set number of iterations
 N = 10_000_000
 
-# initalize with linear order
+# initialize with linear order
 order = Int32.(1:(Nc * Nt))
 order = reshape(order, Nt, Nc)
 
-# choose values to change
+# select the time point and cycle indices to swap
 t = 5
 c = 10
 c̃ = 20
@@ -56,10 +56,10 @@ F1 = cost(k, order)
 # test
 @test (F1 - F0) ≈ ΔF
 
-# call simulated annealing algorithm that changes the order in place (as indicated by the ! at the end of the function call)
-SimulatedAnneling!(k, order; N_iter=N)
+# call simulated annealing algorithm that changes the order in-place (as indicated by the ! at the end of the function call)
+SimulatedAnnealing!(k, order; N_iter=N)
 
-## Test that the cost has decreased
+## test that the cost has decreased
 F2 = cost(k, order)
 @test F2 < F1
 
